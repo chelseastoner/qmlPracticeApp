@@ -42,7 +42,6 @@ ApplicationWindow {
 
         Button {
             text: "ADD CONTACT"
-            //anchors.margins: 50
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 40
             anchors.left: parent.left
@@ -62,55 +61,72 @@ ApplicationWindow {
             title: "Add Contact"
             standardButtons: Dialog.Ok | Dialog.Cancel
 
-            // component DialogTextInput : Rectangle {
-            //     height: 30
-            //     width: parent.width / 2
-            //     border.color: "black"
-            //     border.width: 1
+            component DialogTextInput : Item {
+                id: root
+                property alias propertyText: nameLabel.text
+                property alias inputText: nameInput.text
+                height: 40
 
-            //     TextInput {
-            //         anchors.verticalCenter: parent.verticalCenter
-            //         anchors.left: nameLabel.right
-            //         anchors.leftMargin: 5
-            //         text: "sanity check"
-            //     }
-            // }
+                Label {
+                    id: nameLabel
 
-            Label {
-                id: nameLabel
+                    height: 30
+                    anchors.left: parent.left
+                    anchors.leftMargin: 15
+                    anchors.verticalCenter: parent.verticalCenter
+                }
 
-                text: "Name:"
-                anchors.left: parent.left
-                anchors.leftMargin: 15
+                Rectangle {
+                    height: 30
+                    width: root.width / 2
+                    anchors.left: nameLabel.right
+                    anchors.leftMargin: 10
+                    anchors.verticalCenter: nameLabel.verticalCenter
+
+                    border.color: "black"
+                    border.width: 1
+
+                    TextInput {
+                        id: nameInput
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.left: parent.left
+                        anchors.leftMargin: 5
+                        text: "sanity"
+                    }
+                }
             }
 
-            Rectangle {
-                height: 30
-                width: parent.width / 2
-                anchors.left: nameLabel.right
-                anchors.leftMargin: 10
-                anchors.verticalCenter: nameLabel.verticalCenter
+            DialogTextInput {
+                id: nameField
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.topMargin: 20
+                propertyText: "Name:"
+            }
 
-                border.color: "black"
-                border.width: 1
-
-                TextInput {
-                    id: nameInput
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: parent.left
-                    anchors.leftMargin: 5
-                    text: "sanity"
-                }
+            DialogTextInput {
+                id: numberField
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: nameField.bottom
+                anchors.topMargin: 12
+                propertyText: "Number:"
             }
 
             onAccepted: {
-                if (nameInput.text.length > 0) {
-                    contactModel.addContact(nameInput.text, "555-0000")
-                    nameInput.text = ""
+                if (nameField.inputText.length > 0 && numberField.inputText.length > 0) {
+                    contactModel.addContact(nameField.inputText, numberField.inputText)
+                    nameField.inputText = ""
+                    numberField.inputText = ""
                 }
             }
-            onRejected: nameInput.text = ""
+
+            onRejected: {
+                nameField.inputText = ""
+                numberField.inputText = ""
+            }
         }
     }
 }
