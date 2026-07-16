@@ -43,3 +43,10 @@ QHash<int, QByteArray> ContactListModel::roleNames() const
         {NumberRole, "number"}
     };
 }
+
+void ContactListModel::addContact(const QString &name, const QString &number)
+{
+    beginInsertRows(QModelIndex(), m_contacts.size(), m_contacts.size());
+    m_contacts.append({name, number});
+    endInsertRows();
+}

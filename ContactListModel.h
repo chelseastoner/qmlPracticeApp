@@ -8,7 +8,7 @@ class ContactListModel : public QAbstractListModel
     Q_OBJECT
 
 public:
-    enum ContactRoles {
+    enum ContactRoles { // Question: why does QAbstractListModel use "roles" to access data?
         NameRole = Qt::UserRole + 1,
         NumberRole
     };
@@ -17,6 +17,8 @@ public:
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
+
+    Q_INVOKABLE void addContact(const QString &name, const QString &number);
 
 protected:
     QHash<int, QByteArray> roleNames() const override;
